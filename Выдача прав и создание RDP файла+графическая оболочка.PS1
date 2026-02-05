@@ -134,7 +134,7 @@ promptcredentialonce:i:1
       #Необходимо указать свои данные почтового сервера и кто будет отправлять письма
       $Message = New-Object Net.Mail.MailMessage
       $smtp = New-Object Net.Mail.SmtpClient("smtp.pr-lg.ru", 25)
-      $smtp.Credentials = New-Object System.Net.NetworkCredential("it.robot@pr-lg.ru", "oztYWYl6FNE")
+      $smtp.Credentials = New-Object System.Net.NetworkCredential("Почта", "Пароль")
       $smtp.EnableSsl = $true
       $smtp.Timeout = 400000
       $Message.From = "it.robot@pr-lg.ru"
@@ -160,4 +160,5 @@ promptcredentialonce:i:1
 
 $form.Controls.Add($buttonSubmit)
 $form.Add_Shown({ $form.Activate() })
+
 [void]$form.ShowDialog()
