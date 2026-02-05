@@ -106,7 +106,7 @@ if ( "RDS1" -eq $Grops ) {
 
 $Message = new-object Net.Mail.MailMessage 
 $smtp = new-object Net.Mail.SmtpClient("smtp.pr-lg.ru", 25) 
-$smtp.Credentials = New-Object System.Net.NetworkCredential("it.robot@pr-lg.ru", "oztYWYl6FNE"); 
+$smtp.Credentials = New-Object System.Net.NetworkCredential("логин(почта)", "пароль"); 
 $smtp.EnableSsl = $true 
 $smtp.Timeout = 400000
 $Message.From = "it.robot@pr-lg.ru" 
@@ -127,4 +127,5 @@ Write-Output "Письмо отправлено адресату на почту
 
 #Остановка таймера и вывод времени выполнения скрипта
 $watch.Stop() 
+
 Write-Host "Время выполнения скрипта $($watch.Elapsed)" 
