@@ -57,7 +57,7 @@ $buttonSubmit.Add_Click({
       $targetServers = $computerName
       $resWidth = 1920
       $resHgt = 1080
-      $domain = "profit.local"  #Указать имя домена
+      $domain = "ваш домен"  #Указать имя домена
 
       # Users_PC
       if ($Grops -eq "PC") {
@@ -112,14 +112,14 @@ promptcredentialonce:i:1
           $outFileName = ".\" + $ts + ".rdp"
           $out | Out-File $outFileName
           #Путь где будет создаваться файл
-          $destPath = "C:\Users\g.legutin\Desktop\RDP\RDP\"
+          $destPath = "C:\путь к файлам\RDP\"
           Copy-Item $outFileName $destPath
         }
         Write-Output "Файл RDP создался"
 
         # Архивирование файла
-        Compress-Archive -Path "C:\Users\g.legutin\Desktop\RDP\RDP" -DestinationPath "C:\Users\g.legutin\Desktop\$targetServers.zip" -CompressionLevel Optimal
-        Remove-Item -Path "C:\Users\g.legutin\Desktop\RDP\RDP\*"
+        Compress-Archive -Path "C:\путь к файлам\RDP" -DestinationPath "C:\путь куда сохранять зип архив\$targetServers.zip" -CompressionLevel Optimal
+        Remove-Item -Path "C:\путь к файлам\RDP\*"
         Write-Output "Архив для удаленки создался"
       }
 
@@ -133,21 +133,21 @@ promptcredentialonce:i:1
       # Отправка письма
       #Необходимо указать свои данные почтового сервера и кто будет отправлять письма
       $Message = New-Object Net.Mail.MailMessage
-      $smtp = New-Object Net.Mail.SmtpClient("smtp.pr-lg.ru", 25)
+      $smtp = New-Object Net.Mail.SmtpClient("ваш SMTP сервер", 25)
       $smtp.Credentials = New-Object System.Net.NetworkCredential("Почта", "Пароль")
       $smtp.EnableSsl = $true
       $smtp.Timeout = 400000
-      $Message.From = "it.robot@pr-lg.ru"
-      $str = $User + "@pr-lg.ru"
+      $Message.From = "учетка которая будет отправлять файлы"
+      $str = $User + "почтовый домен"
       $Message.To.Add($str)
       $Message.Subject = "Удаленный доступ для $User"
       $Message.Body = "Удаленный доступ предоставлен. Прикладываю необходимое программное обеспечение для домашнего ПК,так же в внутри Zip архива находится инструкция по настройке. Если будут вопросы обращаться в IT отдел."
       #Пути к файлам чтобы отправлять адресатам о том что доступ к VPN есть. 
       if ($Grops -eq "RDS1") {
-        $Message.Attachments.Add("C:\Users\g.legutin\Desktop\RDP\RDS.zip")
+        $Message.Attachments.Add("C:\путь к файлам\RDS.zip")
       }
       if ($Grops -eq "PC") {
-        $Message.Attachments.Add("C:\Users\g.legutin\Desktop\$targetServers.zip")
+        $Message.Attachments.Add("C:\путь куда сохранять зип архив\$targetServers.zip")
       }
       $smtp.Send($Message)
       Write-Output "Письмо отправлено адресату на почту $str"
